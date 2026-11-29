@@ -1,0 +1,18 @@
+{
+  "item.scannable_tfc_compat.fuel_scanner": "燃料扫描器",
+  "item.scannable_tfc_compat.fuel_scanner.fuel": "燃料：%s",
+  "item.scannable_tfc_compat.fuel_scanner.cost": "每次扫描消耗 %s 个燃料",
+
+  "item.scannable_tfc_compat.downward_module": "向下扫描模块",
+  "item.scannable_tfc_compat.downward_module.desc": "扫描区域的下边界降低 %s 格。",
+
+  "gui.scannable_tfc_compat.fuel": "燃料",
+  "gui.scannable_tfc_compat.fuel.desc": "在此放入燃料。每次扫描消耗 %s 个燃料物品。",
+
+  "message.scannable_tfc_compat.no_fuel": "燃料不足。",
+
+  "scannable_tfc_compat.configuration.fuelPerScan": "每次扫描消耗燃料数",
+  "scannable_tfc_compat.configuration.fuelItems": "燃料物品",
+  "scannable_tfc_compat.configuration.fuelItemTags": "燃料物品标签",
+  "scannable_tfc_compat.configuration.downwardScanDepth": "每个模块的向下扫描深度"
+}

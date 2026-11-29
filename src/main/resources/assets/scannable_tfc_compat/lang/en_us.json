@@ -1,0 +1,18 @@
+{
+  "item.scannable_tfc_compat.fuel_scanner": "Fuel Scanner",
+  "item.scannable_tfc_compat.fuel_scanner.fuel": "Fuel: %s",
+  "item.scannable_tfc_compat.fuel_scanner.cost": "Consumes %s fuel per scan",
+
+  "item.scannable_tfc_compat.downward_module": "Downward Scan Module",
+  "item.scannable_tfc_compat.downward_module.desc": "Lowers the lower boundary of the scanned area by %s blocks.",
+
+  "gui.scannable_tfc_compat.fuel": "Fuel",
+  "gui.scannable_tfc_compat.fuel.desc": "Insert fuel here. Each scan consumes %s fuel item(s).",
+
+  "message.scannable_tfc_compat.no_fuel": "Not enough fuel.",
+
+  "scannable_tfc_compat.configuration.fuelPerScan": "Fuel per scan",
+  "scannable_tfc_compat.configuration.fuelItems": "Fuel items",
+  "scannable_tfc_compat.configuration.fuelItemTags": "Fuel item tags",
+  "scannable_tfc_compat.configuration.downwardScanDepth": "Downward scan depth per module"
+}

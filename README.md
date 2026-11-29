@@ -1,25 +1,46 @@
+# Scannable TFC Compat
 
-Installation information
-=======
+Adds a **Fuel Scanner** to [Scannable](https://github.com/MightyPirates/Scannable).
+It behaves like the regular scanner — same modules, ranges, sounds, cooldowns
+and scan rendering — but instead of energy it consumes fuel from a dedicated
+fuel slot in its container UI (Shift + right click).
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Configuration
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+Common config (`config/scannable_tfc_compat-common.toml`):
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+| Key | Default | Description |
+| --- | --- | --- |
+| `fuelPerScan` | `1` | Fuel items consumed by one scan (1-64). |
+| `fuelItems` | `[]` | Item IDs accepted as fuel. |
+| `fuelItemTags` | `["minecraft:coals"]` | Item tags accepted as fuel. |
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+TFC overrides `minecraft:coals` with its own coal items, so TFC coals work out
+of the box. Add for example `tfc:firepit_fuel` or `tfc:peat` to `fuelItemTags`
+if you want other TFC fuels to work too. Creative mode does not consume fuel,
+matching Scannable's behaviour.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+The fuel scanner has five active module slots (Scannable's scanner has three)
+and its fuel slot sits on a third row, below the module rows.
+
+## Downward Scan Module
+
+A modifier module that lowers the lower boundary of the scanned area by
+`downwardScanDepth` (default `30`) blocks per installed copy. It can be used in
+the fuel scanner and in Scannable's own scanner, and applies to block scans as
+well as entity scans.
+
+Because Scannable's scan area is a sphere, the extension keeps that round shape:
+the lowest point of the scanned area drops by the configured depth per module
+and tapers back to the normal radius towards the sides.
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `downwardScanDepth` | `30` | Blocks the lower boundary is lowered per module (0-512). |
+
+## Implementation notes
+
+The downward extension is implemented with mixins into Scannable's block and
+entity scan result providers (`scannable_tfc_compat.mixins.json`). The container
+background `textures/gui/container/fuel_scanner.png` is derived from Scannable's
+scanner texture (MIT) with one extra slot row.

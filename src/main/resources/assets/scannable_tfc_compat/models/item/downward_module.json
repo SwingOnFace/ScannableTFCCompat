@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "scannable_tfc_compat:item/downward_module"
+  }
+}
